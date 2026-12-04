@@ -1,0 +1,13 @@
+{
+  "name": "receipts-solana-due-diligence-agent",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "python3 server.py",
+    "snapshot": "python3 scripts/build_snapshot.py",
+    "agent": "node scripts/agent.mjs",
+    "patrol": "node scripts/agent.mjs --patrol",
+    "test": "node --test tests/agent.test.mjs"
+  }
+}

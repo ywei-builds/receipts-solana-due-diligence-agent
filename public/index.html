@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Receipts — Solana Due-Diligence Agent</title>
+  <meta name="description" content="An autonomous Solana token due-diligence agent that attaches a receipt to every claim and abstains when evidence is missing.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Receipts home"><span class="brand-mark">R/</span> Receipts</a>
+    <div class="status"><span class="pulse"></span><span id="snapshot-status">Loading CoinGecko snapshot…</span></div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">CoinGecko Long Tail · AI Agents</p>
+      <h1>Every claim gets a receipt.</h1>
+      <p class="lede">Built for Solana launchpad and community teams vetting tokens before they feature them. Receipts plans an investigation, gathers CoinGecko pool, security, holder and OHLCV data, cross-checks contradictions, patrols the snapshot on its own, and abstains when evidence is too thin.</p>
+      <form id="agent-form" class="agent-form">
+        <label for="token-address">Solana token address</label>
+        <div class="form-row">
+          <input id="token-address" name="address" autocomplete="off" spellcheck="false" placeholder="Paste a Solana token address">
+          <button type="submit">Run agent</button>
+        </div>
+        <p id="form-note" class="form-note">Public demo investigates tokens in the current near-live snapshot. Local live mode supports any address.</p>
+      </form>
+      <div>
+        <p class="preset-label">Try a token from the current snapshot</p>
+        <div id="presets" class="presets" aria-label="Snapshot token presets"></div>
+      </div>
+    </section>
+
+    <section class="patrol">
+      <div>
+        <p class="eyebrow">Autonomous patrol</p>
+        <h2>Let the agent choose what needs attention.</h2>
+        <p>Receipts scans the current CoinGecko snapshot, investigates the deepest pools, and ranks the tokens a listing or community team should review first.</p>
+      </div>
+      <button id="run-patrol" type="button">Run patrol</button>
+      <div id="patrol-results" class="patrol-results" aria-live="polite"></div>
+    </section>
+
+    <section id="result" class="result" aria-live="polite"></section>
+
+    <section class="principles">
+      <article><span>01</span><h2>Grounded</h2><p>Numbers come from CoinGecko fields, never from model memory. Each claim names its endpoint and field.</p></article>
+      <article><span>02</span><h2>Skeptical</h2><p>The agent checks FDV against reserve, volume against depth, price action against transaction mix, and scores against missing security data.</p></article>
+      <article><span>03</span><h2>Honest about gaps</h2><p>Missing holder or authority data lowers evidence coverage. Unknown is reported as unknown, not converted to zero.</p></article>
+    </section>
+  </main>
+
+  <footer>
+    <span>Data by CoinGecko</span>
+    <span>Research triage only — not financial advice or a trading signal.</span>
+  </footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
