@@ -89,7 +89,7 @@ With a CoinGecko API key in the environment:
 COINGECKO_API_KEY=... python3 scripts/build_snapshot.py
 ```
 
-The builder writes only market data to `public/live-snapshot.json`; it never writes the key. GitHub Actions can refresh the snapshot every 30 minutes when `COINGECKO_API_KEY` is configured as a repository secret. If the secret is absent, the workflow deploys the committed snapshot unchanged.
+The builder writes only market data to `public/live-snapshot.json`; it never writes the key. GitHub Actions can refresh the snapshot periodically when `COINGECKO_API_KEY` is configured as a repository secret. If the secret is absent, the workflow deploys the committed snapshot unchanged.
 
 ### Tests
 
