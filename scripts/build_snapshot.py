@@ -123,7 +123,6 @@ def main():
         "generated_at": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
         "network": "solana",
         "source": "CoinGecko Onchain API",
-        "refresh_cadence_minutes": 30,
         "sources": sources,
         "token_info": token_info,
         "ohlcv": ohlcv,
